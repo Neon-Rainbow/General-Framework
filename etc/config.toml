@@ -1,9 +1,13 @@
 [server]
 host = "localhost"
 port = "8080"
-mode = "debug"
+mode = "debug"           # debug | release | test
 version = "v1"
+read_timeout = 10        # HTTP 读超时（秒）
+write_timeout = 15       # HTTP 写超时（秒）
+shutdown_timeout = 10    # 优雅停机超时（秒）
 
 [log]
 file_path = "./output/log.log"
-level = -1
+level = "debug"          # debug | info | warn | error（兼容数字 -1~5）
+max_body_bytes = 4096    # 请求日志最大记录 Body 字节数（0 表示不记录）
